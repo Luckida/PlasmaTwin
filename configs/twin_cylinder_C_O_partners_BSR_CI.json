@@ -1,0 +1,443 @@
+{
+  "schema": "MixtureKineticSlab-2.1",
+  "atomic_data": {
+    "species": [
+      "C",
+      "H",
+      "He",
+      "Li",
+      "Na",
+      "O"
+    ],
+    "nmax": 9,
+    "element_directory": "../data/elements",
+    "prepared_directory": "../data/elements",
+    "offline": true,
+    "candidate_banks": [
+      "ci_bsr_3p_2013"
+    ]
+  },
+  "gas": {
+    "mode": "densities",
+    "temperature_K": 295,
+    "components": [
+      {
+        "species": "H",
+        "density_cm3": 10000000000.0
+      },
+      {
+        "species": "H+",
+        "density_cm3": 10000000.0
+      },
+      {
+        "species": "H2",
+        "density_cm3": 10000000000.0
+      },
+      {
+        "species": "He",
+        "density_cm3": 1e+16
+      },
+      {
+        "species": "He+",
+        "density_cm3": 10000000.0
+      },
+      {
+        "species": "HeI_2_3S",
+        "density_cm3": 10000000.0
+      },
+      {
+        "species": "Li",
+        "density_cm3": 1000000000.0
+      },
+      {
+        "species": "Li+",
+        "density_cm3": 100000000.0
+      },
+      {
+        "species": "Na",
+        "density_cm3": 1000000000.0
+      },
+      {
+        "species": "Na+",
+        "density_cm3": 100000000.0
+      },
+      {
+        "species": "C",
+        "density_cm3": 1000000000.0
+      },
+      {
+        "species": "C+",
+        "density_cm3": 10000000.0
+      },
+      {
+        "species": "O",
+        "density_cm3": 1000000000.0
+      },
+      {
+        "species": "O+",
+        "density_cm3": 10000000.0
+      },
+      {
+        "species": "O-",
+        "density_cm3": 10000000.0
+      },
+      {
+        "species": "O2+",
+        "density_cm3": 10000000.0
+      },
+      {
+        "species": "CO2",
+        "density_cm3": 200000000000.0
+      },
+      {
+        "species": "CO2+",
+        "density_cm3": 10000000.0
+      },
+      {
+        "species": "CO",
+        "density_cm3": 1000000000.0
+      },
+      {
+        "species": "CO+",
+        "density_cm3": 10000000.0
+      }
+    ],
+    "distributions": {
+      "default": {
+        "kind": "maxwellian",
+        "match_moments": true
+      }
+    }
+  },
+  "electron_initial": {
+    "Te_eV": 0.023,
+    "kind": "maxwellian",
+    "match_moments": true
+  },
+  "phase_grid": {
+    "energy_min_eV": 1e-05,
+    "energy_max_eV": 165.0,
+    "energy_points": 21,
+    "angular_points": 4
+  },
+  "heavy_phase_grid": {
+    "energy_min_eV": 1e-06,
+    "energy_max_eV": 95.0,
+    "energy_points": 18,
+    "angular_points": 4
+  },
+  "level_selection": {
+    "mode": "auto",
+    "missing_data": "report",
+    "forced_levels": [
+      "C_0:L008",
+      "O_0:L005"
+    ]
+  },
+  "cells": 1,
+  "electric_field": {
+    "mode": "prescribed",
+    "Ez_V_cm": 0
+  },
+  "particle_boundary": {
+    "kind": "walls",
+    "walls": {
+      "left": {
+        "quenching_probability": 0.4,
+        "neutralization_probability": 0.8,
+        "electron_absorption_probability": 0.15
+      },
+      "right": {
+        "quenching_probability": 0.4,
+        "neutralization_probability": 0.8,
+        "electron_absorption_probability": 0.15
+      },
+      "side": {
+        "quenching_probability": 0.65,
+        "neutralization_probability": 0.9,
+        "electron_absorption_probability": 0.1,
+        "overrides": {
+          "O-": {
+            "neutralization_probability": 0.65
+          }
+        },
+        "recombination": {
+          "O": {
+            "probability": 0.1,
+            "product": "O2"
+          }
+        }
+      }
+    }
+  },
+  "radiation": {
+    "enabled": false,
+    "continuum_points": 52,
+    "line_points": 21,
+    "angular_points": 4,
+    "electron_scattering": false
+  },
+  "processes": {
+    "electron_bound_bound": true,
+    "electron_ionization": false,
+    "spontaneous": true,
+    "two_photon": false,
+    "photo_bound_bound": true,
+    "photo_bound_free": false,
+    "radiative_recombination": false,
+    "stimulated_recombination": false,
+    "penning": true,
+    "associative_ionization": false,
+    "charge_exchange": true,
+    "dissociative_recombination": true,
+    "mutual_neutralization": true,
+    "heavy_chemistry": true,
+    "heavy_quenching": true,
+    "three_body_association": true
+  },
+  "collisions": {
+    "ee_bgk": false,
+    "ii_bgk": false,
+    "ei_binary": false,
+    "neutral_elastic": false
+  },
+  "chemistry": {
+    "enabled": true,
+    "rate_policy": "maxwellian_moments",
+    "coverage_policy": "report",
+    "directory": "../data/reactions",
+    "components_directory": "../data/components"
+  },
+  "performance": {
+    "workers": 1,
+    "radiation_backend": "numpy"
+  },
+  "solver": {
+    "t_end_s": 8e-09,
+    "max_step_s": 4e-09,
+    "min_step_s": 1e-15,
+    "samples": 3
+  },
+  "diagnostics": {
+    "output_mode": "compact",
+    "plots_on_finish": false
+  },
+  "progress": {
+    "mode": "text",
+    "interval_s": 0.5
+  },
+  "chamber": {
+    "length_cm": 9,
+    "diameter_cm": 4,
+    "wall_access": {
+      "neutral": 1,
+      "ion": 0.3,
+      "electron": 0.04
+    },
+    "wall_temperature_K": {
+      "left": 300,
+      "right": 300,
+      "side": 310
+    },
+    "pump_speed_L_s": 1.5,
+    "filament": {
+      "length_cm": 0.7,
+      "diameter_cm": 0.012,
+      "position_fraction": 0.32,
+      "temperature_K": 1700,
+      "emissivity": 0.35,
+      "radiation_coupling": 0.08,
+      "radiation_band_nm": [
+        450,
+        7500
+      ],
+      "radiation_points": 65,
+      "thermionic": {
+        "current_A": 5e-06
+      }
+    },
+    "feeds": [
+      {
+        "id": "gas_inlet",
+        "species": "CO2",
+        "particles_s": 50000000000000.0,
+        "position_fraction": 0.12,
+        "distribution": {
+          "Ti_K": 300
+        }
+      }
+    ],
+    "collector": {
+      "id": "cup",
+      "face": "right",
+      "area_cm2": 0.4,
+      "efficiency": 0.85,
+      "species": [
+        "e",
+        "O+",
+        "C+",
+        "CO+",
+        "CO2+",
+        "O2+",
+        "O-",
+        "Li+",
+        "Na+",
+        "LiCO2+",
+        "NaCO2+",
+        "HCO2+"
+      ]
+    },
+    "diagnostics": {
+      "optics": {
+        "view": "axial",
+        "wavelength_min_nm": 629.9,
+        "wavelength_max_nm": 630.5,
+        "points": 221,
+        "instrument_fwhm_nm": 0.007,
+        "exposure_s": 2e-09,
+        "probe_radiance_W_cm2_sr_nm": 1e-05,
+        "wire_stray_fraction": 0.0001
+      },
+      "mass": {
+        "position_fraction": 0.7,
+        "aperture_cm2": 0.004,
+        "response_s": 2e-09,
+        "channels": [
+          {
+            "id": "RGA44",
+            "mode": "neutral",
+            "mz": 44,
+            "response": {
+              "CO2": 2e-05
+            }
+          },
+          {
+            "id": "RGA28",
+            "mode": "neutral",
+            "mz": 28,
+            "response": {
+              "CO": 2e-05,
+              "CO2": 2e-06
+            }
+          },
+          {
+            "id": "RGA32",
+            "mode": "neutral",
+            "mz": 32,
+            "response": {
+              "O2": 2e-05
+            }
+          },
+          {
+            "id": "RGA16",
+            "mode": "neutral",
+            "mz": 16,
+            "response": {
+              "O": 2e-05,
+              "O2": 1e-06,
+              "CO2": 1e-06
+            }
+          },
+          {
+            "id": "RGA12",
+            "mode": "neutral",
+            "mz": 12,
+            "response": {
+              "C": 2e-05,
+              "CO": 1e-06,
+              "CO2": 1e-06
+            }
+          },
+          {
+            "id": "ion44",
+            "mode": "ions",
+            "mz": 44,
+            "response": {
+              "CO2+": 1e-19
+            }
+          },
+          {
+            "id": "ion28",
+            "mode": "ions",
+            "mz": 28,
+            "response": {
+              "CO+": 1e-19
+            }
+          },
+          {
+            "id": "ion32",
+            "mode": "ions",
+            "mz": 32,
+            "response": {
+              "O2+": 1e-19
+            }
+          },
+          {
+            "id": "ion16",
+            "mode": "ions",
+            "mz": 16,
+            "response": {
+              "O+": 1e-19
+            }
+          },
+          {
+            "id": "ion12",
+            "mode": "ions",
+            "mz": 12,
+            "response": {
+              "C+": 1e-19
+            }
+          },
+          {
+            "id": "anion16",
+            "mode": "ions",
+            "mz": 16,
+            "response": {
+              "O-": 1e-19
+            }
+          },
+          {
+            "id": "ion51",
+            "mode": "ions",
+            "mz": 51,
+            "response": {
+              "LiCO2+": 1e-19
+            }
+          },
+          {
+            "id": "ion67",
+            "mode": "ions",
+            "mz": 67,
+            "response": {
+              "NaCO2+": 1e-19
+            }
+          },
+          {
+            "id": "ion45",
+            "mode": "ions",
+            "mz": 45,
+            "response": {
+              "HCO2+": 1e-19
+            }
+          }
+        ]
+      },
+      "temperature_response_s": 2e-09,
+      "plots": false
+    },
+    "design": {
+      "volume_cm3": [
+        90,
+        130
+      ],
+      "length_to_diameter": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "metric": "optics:equivalent_width_nm:time_integral",
+      "direction": "max"
+    }
+  },
+  "output_directory": "../outputs/cylinder_C_O_partners"
+}

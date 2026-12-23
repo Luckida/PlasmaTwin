@@ -1,0 +1,19 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.npz binary
+*.pdf binary
+*.docx binary
+# Scientific manifests pin exact bytes, including their existing line endings.
+data/** -text
+
+# Preserve upstream license text and byte-pinned CRLF table verbatim.
+data/radiation/Cloudy_license.txt -whitespace
+data/radiation/hydrogenic_two_photon.csv whitespace=cr-at-eol

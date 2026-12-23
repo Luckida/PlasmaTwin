@@ -1,0 +1,119 @@
+{
+  "schema": "MixtureKineticSlab-2.1",
+  "atomic_data": {
+    "species": [
+      "H"
+    ],
+    "nmax": 9,
+    "prepared_directory": "<EXTRACTED_PLASMATWIN>/data/elements",
+    "offline": true,
+    "element_directory": "<EXTRACTED_PLASMATWIN>/data/elements",
+    "cache_directory": "<EXTRACTED_PLASMATWIN>/cache/atomic_sources"
+  },
+  "initial_cm3": {
+    "H": 1000
+  },
+  "level_selection": {
+    "mode": "auto"
+  },
+  "electron_initial": {
+    "Te_eV": 0.01,
+    "density_cm3": 0.0
+  },
+  "heavy_initial": {},
+  "phase_grid": {
+    "energy_min_eV": 0.0001,
+    "energy_max_eV": 8,
+    "energy_points": 16,
+    "angular_points": 4
+  },
+  "heavy_phase_grid": {
+    "energy_min_eV": 0.0001,
+    "energy_max_eV": 8,
+    "energy_points": 16,
+    "angular_points": 4
+  },
+  "cells": 10,
+  "thickness_cm": 1.0,
+  "particle_boundary": {
+    "kind": "vacuum"
+  },
+  "electric_field": {
+    "mode": "prescribed",
+    "Ez_V_cm": 0.0
+  },
+  "radiation": {
+    "enabled": false,
+    "scale": 0.0,
+    "continuum_points": 16,
+    "line_points": 11,
+    "Tn_K": 300.0,
+    "angular_points": 4
+  },
+  "processes": {
+    "electron_bound_bound": false,
+    "electron_ionization": false,
+    "spontaneous": false,
+    "two_photon": false,
+    "photo_bound_bound": false,
+    "photo_bound_free": false,
+    "radiative_recombination": false,
+    "stimulated_recombination": false,
+    "penning": false,
+    "associative_ionization": false,
+    "charge_exchange": false,
+    "dissociative_recombination": false,
+    "mutual_neutralization": false,
+    "heavy_chemistry": false,
+    "heavy_quenching": false,
+    "electron_dissociation": false,
+    "molecular_ionization": false,
+    "dissociative_ionization": false,
+    "dissociative_attachment": false,
+    "associative_detachment": false,
+    "molecular_photodissociation": false,
+    "molecular_photoionization": false,
+    "three_body_association": false
+  },
+  "collisions": {
+    "ee_bgk": false,
+    "ii_bgk": false,
+    "ei_binary": false,
+    "neutral_elastic": false,
+    "coulomb_log": 10.0,
+    "maximum_phase_loss": 0.2,
+    "relative_azimuth_points": 2,
+    "scattering_azimuth_points": 2,
+    "neutral_low_energy": "constant"
+  },
+  "performance": {
+    "workers": 1,
+    "radiation_backend": "numpy"
+  },
+  "solver": {
+    "t_end_s": 5.110573310426652e-07,
+    "max_step_s": 2.5552866552133263e-08,
+    "min_step_s": 5.110573310426653e-13,
+    "samples": 11
+  },
+  "progress": {
+    "mode": "text",
+    "interval_s": 0.5
+  },
+  "output_directory": "../outputs/output_pulsed_sources",
+  "chemistry": {
+    "enabled": false
+  },
+  "spatial_sources": [],
+  "probe": {
+    "mode": "flat",
+    "minimum_nm": 1082.0,
+    "maximum_nm": 1084.0,
+    "points": 501
+  },
+  "diagnostics": {
+    "output_mode": "full",
+    "phase_history_csv": false,
+    "plots_on_finish": false
+  }
+}

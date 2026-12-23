@@ -1,0 +1,122 @@
+{
+  "schema": "MixtureKineticSlab-2.1",
+  "atomic_data": {
+    "species": ["He"],
+    "nmax": 9,
+    "element_directory": "../data/elements",
+    "prepared_directory": "../data/elements",
+    "offline": true
+  },
+  "gas": {
+    "mode": "densities",
+    "temperature_K": 350,
+    "components": [
+      {"species": "He", "density_cm3": 1e12},
+      {"species": "HeI_2_3S", "density_cm3": 1e8},
+      {"species": "He_0:L004", "density_cm3": 2e6},
+      {"species": "He+", "density_cm3": 3e7}
+    ],
+    "distributions": {"default": {"kind": "maxwellian", "match_moments": true}}
+  },
+  "electron_initial": {"Te_eV": 0.22, "kind": "maxwellian", "match_moments": true},
+  "phase_grid": {"energy_min_eV": 0.001, "energy_max_eV": 3.0, "energy_points": 24, "angular_points": 6},
+  "heavy_phase_grid": {"energy_min_eV": 0.0002, "energy_max_eV": 1.8, "energy_points": 24, "angular_points": 6},
+  "level_selection": {"mode": "auto", "missing_data": "report", "forced_levels": ["He_0:L002", "He_0:L004"]},
+  "cells": 3,
+  "electric_field": {"mode": "prescribed", "Ez_V_cm": 0},
+  "particle_boundary": {
+    "kind": "walls",
+    "walls": {
+      "left": {"quenching_probability": 0.4, "neutralization_probability": 0.8, "electron_absorption_probability": 0.15},
+      "right": {"quenching_probability": 0.4, "neutralization_probability": 0.8, "electron_absorption_probability": 0.15},
+      "side": {
+        "quenching_probability": 0.65,
+        "neutralization_probability": 0.9,
+        "electron_absorption_probability": 0.1,
+        "overrides": {"HeI_2_3S": {"quenching_probability": 0.8}}
+      }
+    }
+  },
+  "radiation": {
+    "enabled": false,
+    "continuum_points": 52,
+    "line_points": 21,
+    "angular_points": 4,
+    "electron_scattering": false
+  },
+  "processes": {
+    "electron_bound_bound": false,
+    "electron_ionization": false,
+    "spontaneous": true,
+    "two_photon": false,
+    "photo_bound_bound": true,
+    "photo_bound_free": false,
+    "radiative_recombination": false,
+    "stimulated_recombination": false,
+    "penning": false,
+    "associative_ionization": false,
+    "charge_exchange": false,
+    "dissociative_recombination": false,
+    "mutual_neutralization": false,
+    "heavy_chemistry": false,
+    "heavy_quenching": false
+  },
+  "collisions": {"ee_bgk": false, "ii_bgk": false, "ei_binary": false, "neutral_elastic": false},
+  "chemistry": {"enabled": false, "directory": "../data/reactions", "components_directory": "../data/components"},
+  "performance": {"workers": 1, "radiation_backend": "numpy"},
+  "solver": {"t_end_s": 1.2e-6, "max_step_s": 6e-8, "min_step_s": 1e-13, "samples": 31},
+  "diagnostics": {"output_mode": "compact", "plots_on_finish": false},
+  "progress": {"mode": "text", "interval_s": 0.5},
+  "chamber": {
+    "length_cm": 9,
+    "diameter_cm": 4,
+    "wall_access": {"neutral": 1, "ion": 0.3, "electron": 0.04},
+    "wall_temperature_K": {"left": 300, "right": 300, "side": 310},
+    "pump_speed_L_s": 1.5,
+    "filament": {
+      "length_cm": 0.7,
+      "diameter_cm": 0.012,
+      "position_fraction": 0.32,
+      "temperature_K": 1700,
+      "emissivity": 0.35,
+      "radiation_coupling": 0.08,
+      "radiation_band_nm": [450, 7500],
+      "radiation_points": 65,
+      "thermionic": {"current_A": 0.000005}
+    },
+    "feeds": [
+      {"id": "gas_inlet", "species": "He", "particles_s": 5e13, "position_fraction": 0.12, "distribution": {"Ti_K": 350}}
+    ],
+    "collector": {"id": "cup", "face": "right", "area_cm2": 0.4, "efficiency": 0.85, "species": ["e", "He+"]},
+    "diagnostics": {
+      "optics": {
+        "view": "axial",
+        "wavelength_min_nm": 1083.17,
+        "wavelength_max_nm": 1083.46,
+        "points": 241,
+        "instrument_fwhm_nm": 0.012,
+        "exposure_s": 3e-8,
+        "probe_radiance_W_cm2_sr_nm": 0.00001,
+        "wire_stray_fraction": 0.0001
+      },
+      "mass": {
+        "position_fraction": 0.7,
+        "aperture_cm2": 0.004,
+        "response_s": 1.2e-7,
+        "channels": [
+          {"id": "RGA_He", "mode": "neutral", "mz": 4, "response": {"He": 2e-5}},
+          {"id": "Ion_He", "mode": "ions", "mz": 4, "response": {"He+": 1e-19}}
+        ]
+      },
+      "temperature_response_s": 5e-8,
+      "plots": true
+    },
+    "design": {
+      "volume_cm3": [90, 130],
+      "length_to_diameter": [1.5, 2.5, 3.5],
+      "metric": "optics:equivalent_width_nm:time_integral",
+      "direction": "max"
+    }
+  },
+  "output_directory": "../outputs/cylinder"
+}
