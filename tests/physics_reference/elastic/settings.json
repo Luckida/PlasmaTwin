@@ -1,0 +1,7 @@
+{
+  "phase_grid":{"energy_min_eV":0.00001,"energy_max_eV":100,"energy_points":96,"angular_points":8},
+  "density_cm3":100000000,
+  "coulomb_log":10,
+  "normalized_times":[0,0.1,0.5,1,2,4,8,16],
+  "binary_steps_s":{"ei":1e-8,"e_neutral":1e-6,"neutral_neutral":1e-6}
+}

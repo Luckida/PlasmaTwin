@@ -1,0 +1,115 @@
+{
+  "schema": "MixtureKineticSlab-2.1",
+  "atomic_data": {
+    "species": [
+      "H",
+      "Li",
+      "Li II"
+    ],
+    "nmax": 9,
+    "prepared_directory": "../data/elements",
+    "element_directory": "../data/elements",
+    "offline": true
+  },
+  "initial_cm3": {
+    "H+": 100000000.0,
+    "Li_0:L002": 100000000.0
+  },
+  "level_selection": {
+    "mode": "all",
+    "relative_tolerance": 1e-06,
+    "missing_data": "report"
+  },
+  "electron_initial": {
+    "Te_eV": 0.4,
+    "hot_Te_eV": 0.4
+  },
+  "heavy_initial": {
+    "H II": {
+      "Ti_K": 11604.5,
+      "uz_cm_s": 98230000.0
+    },
+    "Li": {
+      "Ti_K": 300.0
+    }
+  },
+  "phase_grid": {
+    "energy_min_eV": 1e-05,
+    "energy_max_eV": 20.0,
+    "energy_points": 24,
+    "angular_points": 4
+  },
+  "heavy_phase_grid": {
+    "energy_min_eV": 1e-05,
+    "energy_max_eV": 12000.0,
+    "energy_points": 38,
+    "angular_points": 4
+  },
+  "cells": 1,
+  "thickness_cm": 1.0,
+  "particle_boundary": {
+    "kind": "periodic"
+  },
+  "electric_field": {
+    "mode": "prescribed",
+    "Ez_V_cm": 0.0
+  },
+  "radiation": {
+    "enabled": false,
+    "scale": 0.0,
+    "Tn_K": 300.0,
+    "continuum_points": 120,
+    "line_points": 31
+  },
+  "processes": {
+    "electron_bound_bound": false,
+    "electron_ionization": false,
+    "photo_bound_free": false,
+    "radiative_recombination": false,
+    "stimulated_recombination": false,
+    "dissociative_recombination": false,
+    "heavy_chemistry": false
+  },
+  "chemistry": {
+    "enabled": true,
+    "rate_policy": "cross_sections_only",
+    "directory": "../data/reactions",
+    "components_directory": "../data/components",
+    "datasets": {
+      "Hplus_Li_excitation": "SW99"
+    },
+    "disabled_ids": [
+      "GP98:Li_Hplus:CT",
+      "GP98:Li_Hplus:RCT",
+      "GP98:H_Liplus:inverse_CT",
+      "LS05:Hplus_H:CX",
+      "UMIST22:500",
+      "UMIST22:6354",
+      "UMIST22:6353",
+      "UMIST22:6357"
+    ]
+  },
+  "collisions": {},
+  "performance": {
+    "workers": 2
+  },
+  "solver": {
+    "t_end_s": 2e-09,
+    "max_step_s": 4e-10,
+    "min_step_s": 1e-16,
+    "samples": 6
+  },
+  "diagnostics": {
+    "reaction_levels": [
+      "Li_0:L002",
+      "Li_0:L003",
+      "H+"
+    ],
+    "output_mode": "compact",
+    "plots_on_finish": false
+  },
+  "progress": {
+    "mode": "text"
+  },
+  "output_directory": "../outputs/Hplus_Li_Schweinzer1999"
+}

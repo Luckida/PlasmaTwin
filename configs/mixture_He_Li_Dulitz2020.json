@@ -1,0 +1,61 @@
+{
+  "schema": "MixtureKineticSlab-2.1",
+  "atomic_data": {
+    "species": ["He", "Li", "Li II"],
+    "nmax": 9,
+    "prepared_directory": "../data/elements",
+    "element_directory": "../data/elements",
+    "cache_directory": "../cache/atomic_sources",
+    "offline": true
+  },
+  "initial_cm3": {
+    "HeI_2_1S": 1e8,
+    "HeI_2_3S": 1e8,
+    "Li": 1e8,
+    "Li_0:2p_1_2": 1e8,
+    "Li_0:2p_3_2": 1e8
+  },
+  "level_selection": {"mode": "all", "relative_tolerance": 1e-6, "missing_data": "report"},
+  "electron_initial": {"Te_eV": 0.3, "hot_Te_eV": 0.3},
+  "heavy_initial": {
+    "He": {"Ti_K": 1.0, "uz_cm_s": 185000.0},
+    "Li": {"Ti_K": 1.0}
+  },
+  "phase_grid": {"energy_min_eV": 1e-5, "energy_max_eV": 30.0, "energy_points": 40, "angular_points": 4},
+  "heavy_phase_grid": {"energy_min_eV": 1e-7, "energy_max_eV": 0.25, "energy_points": 46, "angular_points": 4},
+  "cells": 1,
+  "thickness_cm": 10.0,
+  "particle_boundary": {"kind": "periodic"},
+  "electric_field": {"mode": "prescribed", "Ez_V_cm": 0.0},
+  "radiation": {"enabled": false, "scale": 0.0, "Tn_K": 1.0, "continuum_points": 100, "line_points": 31, "angular_points": 4},
+  "processes": {
+    "electron_bound_bound": false,
+    "electron_ionization": false,
+    "photo_bound_free": false,
+    "radiative_recombination": false,
+    "stimulated_recombination": false,
+    "charge_exchange": false,
+    "heavy_quenching": false,
+    "associative_ionization": false,
+    "dissociative_recombination": false
+  },
+  "chemistry": {
+    "enabled": true,
+    "allow_estimated_rates": true,
+    "rate_policy": "cross_sections_only",
+    "directory": "../data/reactions",
+    "components_directory": "../data/components",
+    "disabled_ids": ["S23:He3P_Li:PI_model", "HE25:15:PI"],
+    "datasets": {"He_Li_penning": "Dulitz2020"}
+  },
+  "collisions": {},
+  "performance": {"workers": 2, "radiation_backend": "numba"},
+  "solver": {"t_end_s": 2.5e-8, "max_step_s": 5e-9, "min_step_s": 1e-16, "samples": 6, "max_steps": 50000},
+  "diagnostics": {
+    "reaction_levels": ["HeI_2_1S", "HeI_2_3S", "Li", "Li_0:2p_1_2", "Li_0:2p_3_2", "Li II"],
+    "output_mode": "compact",
+    "plots_on_finish": false
+  },
+  "progress": {"mode": "text", "interval_s": 0.5},
+  "output_directory": "../outputs/He_Li_Dulitz2020"
+}

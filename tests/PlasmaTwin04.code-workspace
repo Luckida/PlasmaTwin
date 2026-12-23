@@ -1,0 +1,54 @@
+{
+  "folders": [
+    {
+      "path": "..",
+      "name": "PlasmaTwin04"
+    }
+  ],
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "PlasmaTwin04 — Все тесты или продолжение",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "${workspaceFolder}/tests/run_physics.py"
+        ],
+        "problemMatcher": [],
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
+      },
+      {
+        "label": "PlasmaTwin04 — Быстрые проверки",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "${workspaceFolder}/tests/run_physics.py",
+          "--quick"
+        ],
+        "problemMatcher": [],
+        "group": {
+          "kind": "build",
+          "isDefault": false
+        }
+      },
+      {
+        "label": "PlasmaTwin04 — Новая серия",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "${workspaceFolder}/tests/run_physics.py",
+          "--new"
+        ],
+        "problemMatcher": [],
+        "group": {
+          "kind": "build",
+          "isDefault": false
+        }
+      }
+    ]
+  }
+}
